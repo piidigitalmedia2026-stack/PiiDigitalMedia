@@ -27,6 +27,8 @@ export interface School {
   curriculum?: string;
   website?: string;
   image?: string;
+  logo?: string;
+  isLogo?: boolean;
   scope: string[];
 }
 

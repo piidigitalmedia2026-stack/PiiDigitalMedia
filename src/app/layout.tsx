@@ -42,15 +42,17 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://piidigitalmedia.com"),
   title: {
-    default: "Pii Digital Media | Digital Marketing for Schools",
+    default: "Pii Digital Media | Digital Marketing for Schools & Colleges",
     template: "%s | Pii Digital Media"
   },
-  description: "Pii Digital Media manages digital marketing for schools: social media, creatives, reels, admission campaigns, ads, website content, and SEO.",
+  description: "Pii Digital Media manages digital marketing for schools and colleges: social media, creatives, reels, admission campaigns, ads, website content, and SEO.",
   keywords: [
     "digital marketing agency for schools",
+    "digital marketing agency for colleges",
     "school admission marketing",
+    "college admission marketing",
     "school social media management",
-    "digital marketing for schools"
+    "digital marketing for schools and colleges"
   ],
   authors: [{ name: "Pii Digital Media" }],
   creator: "Pii Digital Media",

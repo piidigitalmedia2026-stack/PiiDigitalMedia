@@ -1,14 +1,14 @@
 import { ServiceDetail, School, EducationSegment, InsightArticle, FAQItem } from "@/types";
 
 export const AGENCY_NAME = "Pii Digital Media";
-export const BRAND_TAGLINE = "Great Schools Deserve to Be Seen.";
+export const BRAND_TAGLINE = "Great Schools & Colleges Deserve to Be Seen.";
 export const SECONDARY_TAGLINE = "Create. Connect. Grow.";
-export const BRAND_SUBTITLE = "We manage digital marketing and digital presence for schools: websites, social media, creatives, reels, admission campaigns, ads, and SEO.";
+export const BRAND_SUBTITLE = "We manage digital marketing and digital presence for schools and colleges: websites, social media, creatives, reels, admission campaigns, ads, and SEO.";
 
 export const CONTACT_PHONE_DISPLAY = "+91 79899 95014";
 export const CONTACT_PHONE_E164 = "+917989995014";
 export const WHATSAPP_URL = "https://wa.me/917989995014";
-export const CONTACT_EMAIL = "reach@piidigitalmedia.com";
+export const CONTACT_EMAIL = "piidgitalmedia2026@gmail.com";
 export const CONTACT_LOCATION = "Hyderabad, Telangana";
 
 export const IS_COMING_SOON = false;
@@ -363,6 +363,7 @@ export const SCHOOLS: School[] = [
     location: "Kompally",
     website: "https://cmrschoolkompally.com/",
     image: "/cmr-school-kompally.jpg",
+    logo: "/logos/cmr-school-kompally.png",
     scope: [
       "Social media management",
       "Promotional creatives",
@@ -377,6 +378,7 @@ export const SCHOOLS: School[] = [
     location: "Kundanpally",
     website: "https://cmrschoolkundanpally.com/",
     image: "/cmr-school-kundanpally.jpg",
+    logo: "/logos/cmr-school-kundanpally.png",
     scope: [
       "Digital marketing coordination",
       "Social media content",
@@ -392,6 +394,7 @@ export const SCHOOLS: School[] = [
     curriculum: "CBSE curriculum",
     website: "https://mallareddyschool.com/",
     image: "/malla-reddy-school-medchal.jpg",
+    logo: "/logos/malla-reddy-school.png",
     scope: [
       "Social media content",
       "Admission campaigns",
@@ -408,10 +411,44 @@ export const SCHOOLS: School[] = [
     curriculum: "CBSE curriculum",
     website: "https://www.wellspireschool.com/",
     image: "/wellspire-international-school.jpg",
+    logo: "/logos/wellspire-school.png",
     scope: [
       "Website design & development",
       "Website maintenance & updates"
     ]
+  },
+  {
+    slug: "cmr-orchids-school-kundanpally",
+    name: "CMR Orchids School, Kundanpally",
+    location: "Kundanpally, Keesara",
+    website: "https://www.cmrorchidskundanpally.com/",
+    image: "/cmr-orchids-school-kundanpally.jpg",
+    logo: "/cmr-orchids-school-kundanpally.jpg",
+    isLogo: true,
+    scope: []
+  }
+];
+
+export const COLLEGES: School[] = [
+  {
+    slug: "cmr-engineering-college",
+    name: "CMR Engineering College",
+    location: "Kandlakoya, Medchal, Hyderabad",
+    curriculum: "UGC Autonomous • JNTUH",
+    website: "https://cmrec.ac.in/",
+    image: "/cmrec-building.jpg",
+    logo: "/logos/cmrec.png",
+    scope: []
+  },
+  {
+    slug: "cmr-technical-campus",
+    name: "CMR Technical Campus",
+    location: "Kandlakoya, Medchal, Hyderabad",
+    curriculum: "UGC Autonomous • JNTUH",
+    website: "https://cmrtc.ac.in/",
+    image: "/cmrtc-campus.webp",
+    logo: "/logos/cmrtc.jpg",
+    scope: []
   }
 ];
 
