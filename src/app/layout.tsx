@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter, Newsreader, JetBrains_Mono } from "next/font/google";
+import { Sora, Manrope, Newsreader, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { FloatingWhatsAppButton } from "@/components/FloatingWhatsAppButton";
 import { generateOrganizationSchema } from "@/lib/seo";
 
 export const viewport: Viewport = {
@@ -10,18 +11,18 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const newsreader = Newsreader({
@@ -92,7 +93,7 @@ export default function RootLayout({
   const orgSchema = generateOrganizationSchema();
 
   return (
-    <html lang="en" className={`${plusJakartaSans.variable} ${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable} scroll-smooth antialiased h-full`}>
+    <html lang="en-IN" className={`${sora.variable} ${manrope.variable} ${newsreader.variable} ${jetbrainsMono.variable} scroll-smooth antialiased h-full`}>
       <head>
         <script
           type="application/ld+json"
@@ -105,6 +106,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <FloatingWhatsAppButton />
       </body>
     </html>
   );

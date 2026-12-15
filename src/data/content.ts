@@ -560,6 +560,52 @@ export const INSIGHTS_ARTICLES: InsightArticle[] = [
       }
     ],
     tags: ["Marketing ROI", "Admissions CRM", "Analytics", "Executive Advisory"]
+  },
+  {
+    slug: "campus-reels-that-build-parent-trust",
+    title: "Why 30-Second Campus Reels Outperform Expensive Newspaper Ads",
+    category: "Institutional Branding",
+    readTime: "3 min read",
+    excerpt: "Parents scrolling Instagram want to feel the energy of your classrooms, teachers, and students—not read another generic print ad.",
+    keyTakeaways: [
+      "Short vertical videos of real science labs, sports days, and morning assemblies build instant emotional trust.",
+      "Consistency matters more than cinema-grade production: 2–3 authentic reels per week keep your school top of mind.",
+      "Pairing local campus reels with geo-targeted Meta Ads drives high-intent parent profile visits."
+    ],
+    contentSections: [
+      {
+        heading: "Print Ads Tell. Campus Reels Show.",
+        body: "Every school claims 'holistic development' and 'experienced faculty' in print brochures. Parents have seen those words hundreds of times. A 30-second reel showing a teacher guiding a primary student through a robotics experiment proves it in seconds."
+      },
+      {
+        heading: "What Actually Performs Best for Schools & Colleges",
+        body: "You do not need viral dance trends. The highest-trust formats for institutions are: 1) A Day in the Life of a Student, 2) Quick Teacher Introductions, 3) Campus Facility Walkthroughs (labs, library, transport safety), and 4) Event & Achievement Highlights."
+      }
+    ],
+    tags: ["Instagram Reels", "Campus Storytelling", "Parent Trust", "Video Marketing"]
+  },
+  {
+    slug: "high-converting-school-website-checklist",
+    title: "What Every Modern School Website Needs Before Admission Season Starts",
+    category: "Digital Strategy",
+    readTime: "3 min read",
+    excerpt: "Your website is your 24/7 admissions counselor. Here are the essential elements that turn mobile visitors into scheduled campus tours.",
+    keyTakeaways: [
+      "Over 80% of parents first open your school website on a smartphone.",
+      "Clear curriculum overview, age criteria, and a 1-click WhatsApp inquiry button dramatically reduce drop-offs.",
+      "Fast page load speed and updated event galleries signal an active, well-managed institution."
+    ],
+    contentSections: [
+      {
+        heading: "Mobile-First Is Non-Negotiable",
+        body: "If a parent has to pinch-and-zoom to read your admission dates or download a heavy PDF just to find your phone number, they will close the tab and move to the next school on Google."
+      },
+      {
+        heading: "The 3-Second Trust Checklist",
+        body: "Within three seconds of landing on your homepage, a parent should see: authentic campus photography, your board affiliation (CBSE / ICSE / Autonomous), your location, and a clear 'Book a Campus Visit' or 'WhatsApp Admissions' button."
+      }
+    ],
+    tags: ["School Websites", "Mobile UX", "Admissions Conversion", "Web Design"]
   }
 ];
 

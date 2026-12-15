@@ -3,7 +3,6 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { ClientLogoStripSection } from "@/components/home/ClientLogoStripSection";
 import { TabsShowcaseSection } from "@/components/home/TabsShowcaseSection";
 import { IconCardGridSection } from "@/components/home/IconCardGridSection";
-import { ProblemSolutionSection } from "@/components/home/ProblemSolutionSection";
 import { ExpandableServicesSection } from "@/components/home/ExpandableServicesSection";
 import { StatsSection } from "@/components/home/StatsSection";
 import { BadgeTickerSection } from "@/components/home/BadgeTickerSection";
@@ -25,10 +24,7 @@ export default function FullHomePage() {
       {/* 4. Icon Card Grids (Core Institutional Pillars) */}
       <IconCardGridSection />
 
-      {/* 5. Problem / Solution Cards */}
-      <ProblemSolutionSection />
-
-      {/* 6. Expandable Services with Filter Chips */}
+      {/* 5. Expandable Services with Filter Chips */}
       <ExpandableServicesSection />
 
       {/* 7. Animated Stat Counters */}

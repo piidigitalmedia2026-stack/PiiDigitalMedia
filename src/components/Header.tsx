@@ -3,7 +3,35 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, ArrowRight, Menu, X, Globe } from "lucide-react";
+import {
+  ChevronDown,
+  ArrowRight,
+  ArrowUpRight,
+  Menu,
+  X,
+  Globe,
+  Share2,
+  Target,
+  Megaphone,
+  Video,
+  Search,
+  Layers,
+  Users,
+  TrendingUp,
+  type LucideIcon,
+} from "lucide-react";
+
+const SERVICE_ICONS: Record<string, LucideIcon> = {
+  Share2,
+  Globe,
+  Target,
+  Megaphone,
+  Video,
+  Search,
+  Layers,
+  Users,
+  TrendingUp,
+};
 import { motion, AnimatePresence } from "framer-motion";
 import { SERVICES, WHATSAPP_URL, MAIN_SERVICES } from "@/data/content";
 import { Logo } from "@/components/Logo";
@@ -12,7 +40,7 @@ const NAV_LINKS = [
   { href: "/brands", label: "Our Brands" },
   { href: "/work", label: "Schools & Colleges" },
   { href: "/who-we-serve", label: "Who We Serve" },
-  { href: "/insights", label: "Insights" },
+  { href: "/blogs", label: "Blogs" },
   { href: "/about", label: "About" },
 ];
 
@@ -105,38 +133,62 @@ export function Header() {
                 />
               </button>
 
-              {servicesDropdown && (
-                <div className="absolute top-full left-0 w-[510px] bg-[#09090b]/95 rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.9)] border border-white/[0.12] p-3.5 grid grid-cols-2 gap-2 mt-3 z-50 backdrop-blur-2xl">
-                  <div className="col-span-2 pb-2 mb-1 border-b border-white/[0.08] flex items-center justify-between px-1">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#71717a]">
-                      Our Core Capabilities
-                    </span>
-                    <Link
-                      href="/services"
-                      className="font-mono text-[11px] text-[#3b82f6] hover:underline flex items-center gap-1"
-                    >
-                      All {SERVICES.length} Services &rarr;
-                    </Link>
-                  </div>
-                  {MAIN_SERVICES.map((srv) => (
-                    <Link
-                      key={srv.slug}
-                      href={`/services/${srv.slug}`}
-                      className="p-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.06] border border-transparent hover:border-white/[0.1] transition-all flex items-start gap-2.5 group"
-                    >
-                      <div className="w-7 h-7 rounded-lg bg-[#18181b] text-white flex items-center justify-center shrink-0 mt-0.5 border border-white/[0.1]">
-                        <Globe className="w-3.5 h-3.5 text-[#3b82f6]" />
+              <AnimatePresence>
+                {servicesDropdown && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                    transition={{ duration: 0.16, ease: "easeOut" }}
+                    className="absolute top-full left-0 pt-3 z-50"
+                  >
+                    <div className="w-[540px] bg-[#0c0c10] rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.95)] border border-white/[0.12] p-4">
+                      <div className="pb-3 mb-3 border-b border-white/[0.08] flex items-center justify-between px-1">
+                        <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                          Core Capabilities
+                        </span>
+                        <Link
+                          href="/services"
+                          onClick={() => setServicesDropdown(false)}
+                          className="font-mono text-xs text-blue-400 hover:text-blue-300 inline-flex items-center gap-1 transition-colors"
+                        >
+                          <span>All {SERVICES.length} Services</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
                       </div>
-                      <div className="min-w-0">
-                        <div className="text-xs font-semibold text-white group-hover:text-blue-300 transition-colors">
-                          {srv.shortTitle}
-                        </div>
-                        <p className="text-[11px] text-[#a1a1aa] line-clamp-1">{srv.summary}</p>
+
+                      <div className="grid grid-cols-2 gap-2.5">
+                        {MAIN_SERVICES.map((srv) => {
+                          const Icon = SERVICE_ICONS[srv.icon] || Globe;
+                          return (
+                            <Link
+                              key={srv.slug}
+                              href={`/services/${srv.slug}`}
+                              onClick={() => setServicesDropdown(false)}
+                              className="p-3 rounded-xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.04] hover:border-white/[0.12] transition-all flex items-center justify-between gap-3 group"
+                            >
+                              <div className="flex items-center gap-3 min-w-0">
+                                <div className="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-400/20 text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                                  <Icon className="w-4 h-4" />
+                                </div>
+                                <div className="min-w-0">
+                                  <div className="font-heading text-sm font-semibold text-white group-hover:text-blue-200 transition-colors truncate">
+                                    {srv.shortTitle}
+                                  </div>
+                                  <div className="font-mono text-[11px] text-zinc-500 truncate">
+                                    {srv.category}
+                                  </div>
+                                </div>
+                              </div>
+                              <ArrowUpRight className="w-3.5 h-3.5 text-zinc-600 group-hover:text-white shrink-0 transition-colors" />
+                            </Link>
+                          );
+                        })}
                       </div>
-                    </Link>
-                  ))}
-                </div>
-              )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {NAV_LINKS.map((item) => {

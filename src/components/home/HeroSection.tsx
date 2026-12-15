@@ -72,24 +72,33 @@ export function HeroSection() {
           Trusted By Our Partner Schools &amp; Colleges
         </p>
         <div className="relative w-full overflow-hidden">
-          <div className="animate-marquee flex items-center gap-4 sm:gap-6 w-max">
-            {[...brandLogos, ...brandLogos].map((brand, idx) => (
-              <a
-                key={`${brand.slug}-${idx}`}
-                href={brand.website || "#our-brands"}
-                target={brand.website ? "_blank" : undefined}
-                rel={brand.website ? "noopener noreferrer" : undefined}
-                title={brand.name}
-                className="shrink-0 h-14 sm:h-16 px-4 sm:px-5 rounded-xl bg-[#f8f8fa] border border-white/15 flex items-center justify-center hover:bg-white transition-colors"
+          <div className="animate-marquee">
+            {[0, 1].map((track) => (
+              <div
+                key={track}
+                aria-hidden={track === 1}
+                className="flex shrink-0 items-center gap-4 sm:gap-6 pr-4 sm:pr-6"
               >
-                <Image
-                  src={brand.logo!}
-                  alt={brand.name}
-                  width={140}
-                  height={44}
-                  className="h-9 sm:h-10 w-auto max-w-[130px] sm:max-w-[150px] object-contain"
-                />
-              </a>
+                {[...brandLogos, ...brandLogos].map((brand, idx) => (
+                  <a
+                    key={`${track}-${brand.slug}-${idx}`}
+                    href={brand.website || "#our-brands"}
+                    target={brand.website ? "_blank" : undefined}
+                    rel={brand.website ? "noopener noreferrer" : undefined}
+                    title={brand.name}
+                    tabIndex={track === 1 ? -1 : undefined}
+                    className="shrink-0 h-14 sm:h-16 px-4 sm:px-5 rounded-xl bg-[#f8f8fa] border border-white/15 flex items-center justify-center hover:bg-white transition-colors"
+                  >
+                    <Image
+                      src={brand.logo!}
+                      alt={track === 0 ? brand.name : ""}
+                      width={140}
+                      height={44}
+                      className="h-9 sm:h-10 w-auto max-w-[130px] sm:max-w-[150px] object-contain"
+                    />
+                  </a>
+                ))}
+              </div>
             ))}
           </div>
         </div>

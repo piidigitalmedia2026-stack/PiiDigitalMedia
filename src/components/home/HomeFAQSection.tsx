@@ -17,12 +17,6 @@ export function HomeFAQSection() {
         
         {/* Section Header */}
         <div className="text-center mb-8 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] mb-3 sm:mb-4 shadow-[0_0_15px_rgba(59,130,246,0.1)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6]" />
-            <span className="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-wider text-[#94a3b8]">
-              Governance & Policies
-            </span>
-          </div>
           <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
             Frequently Asked <span className="font-serif italic font-normal text-slate-300">Questions.</span>
           </h2>

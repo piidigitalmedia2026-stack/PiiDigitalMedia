@@ -1,196 +1,360 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, MapPin, CheckCircle2, GraduationCap, School as SchoolIcon, Sparkles } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ArrowRight,
+  ExternalLink,
+  MapPin,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { SCHOOLS, COLLEGES } from "@/data/content";
+import { School } from "@/types";
 
 type BrandFilter = "all" | "schools" | "colleges";
 
+interface InstitutionItem extends School {
+  category: "School" | "College";
+}
+
 export function ClientLogoStripSection() {
   const [activeTab, setActiveTab] = useState<BrandFilter>("all");
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  const institutions = [
-    ...(activeTab !== "colleges" ? SCHOOLS.map((s) => ({ ...s, category: "School" as const })) : []),
-    ...(activeTab !== "schools" ? COLLEGES.map((c) => ({ ...c, category: "College" as const })) : []),
-  ];
+  const institutions: InstitutionItem[] = useMemo(() => {
+    const list: InstitutionItem[] = [];
+    if (activeTab !== "colleges") {
+      list.push(...SCHOOLS.map((s) => ({ ...s, category: "School" as const })));
+    }
+    if (activeTab !== "schools") {
+      list.push(...COLLEGES.map((c) => ({ ...c, category: "College" as const })));
+    }
+    return list;
+  }, [activeTab]);
+
+  // Keep activeIndex valid when switching tabs
+  const safeIndex = activeIndex < institutions.length ? activeIndex : 0;
+  const current = institutions[safeIndex];
+
+  const handleTabChange = (tab: BrandFilter) => {
+    setActiveTab(tab);
+    setActiveIndex(0);
+  };
+
+  // Auto-cycle every 3s continuously
+  useEffect(() => {
+    if (institutions.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % institutions.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [institutions.length, activeIndex, activeTab]);
+
+  const goPrev = () => {
+    setActiveIndex(
+      (prev) => (prev - 1 + institutions.length) % institutions.length
+    );
+  };
+
+  const goNext = () => {
+    setActiveIndex((prev) => (prev + 1) % institutions.length);
+  };
 
   const tabs: { id: BrandFilter; label: string; count: number }[] = [
-    { id: "all", label: "All Brands", count: SCHOOLS.length + COLLEGES.length },
+    { id: "all", label: "All", count: SCHOOLS.length + COLLEGES.length },
     { id: "schools", label: "Schools", count: SCHOOLS.length },
     { id: "colleges", label: "Colleges", count: COLLEGES.length },
   ];
 
   return (
-    <section id="our-brands" className="w-full bg-[#09090b] text-white py-14 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-white/[0.08] relative overflow-hidden">
-      {/* Subtle top ambient radial lighting */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[800px] h-[250px] sm:h-[300px] bg-blue-500/[0.04] rounded-full blur-3xl pointer-events-none" />
+    <section
+      id="our-brands"
+      className="section-padding w-full bg-[#09090b] text-white border-b border-white/[0.08] relative overflow-hidden"
+    >
+      {/* Subtle ambient glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[720px] h-[240px] bg-blue-500/[0.04] rounded-full blur-3xl pointer-events-none" />
 
-      <div className="max-w-[1440px] mx-auto relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10">
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Clean Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
           <div>
-            <div className="inline-flex items-center gap-3 mb-3 sm:mb-4">
-              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-zinc-500">
-                01 / Partner Brands &bull; Schools &amp; Colleges
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+              Brands Trusting Pii Digital{" "}
+              <span className="font-serif italic font-normal text-slate-300">
+                Media.
               </span>
-            </div>
-            <h2 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-              Brands Trusting Pii Digital <span className="font-serif italic font-normal text-slate-300">Media.</span>
             </h2>
-            <p className="mt-2 sm:mt-3 text-xs sm:text-base text-[#a1a1aa] max-w-2xl leading-relaxed">
-              Prominent schools and colleges across Hyderabad and Telangana who partner with us for admissions growth, institutional branding, and complete digital presence.
-            </p>
           </div>
 
-          <Link
-            href="/brands"
-            className="w-full lg:w-auto justify-center font-mono text-xs font-semibold text-[#94a3b8] hover:text-white flex items-center gap-1.5 shrink-0 px-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-white/[0.2] transition-all group"
-          >
-            <span>Explore All Brands</span>
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-white" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Minimal Filter Pills */}
+            <div
+              role="tablist"
+              aria-label="Filter partner brands"
+              className="inline-flex items-center p-1 rounded-full bg-white/[0.04] border border-white/[0.08]"
+            >
+              {tabs.map((tab) => {
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    role="tab"
+                    aria-selected={isActive}
+                    type="button"
+                    onClick={() => handleTabChange(tab.id)}
+                    className={`relative px-3.5 py-1.5 rounded-full font-mono text-xs transition-colors cursor-pointer ${
+                      isActive
+                        ? "text-black font-semibold"
+                        : "text-zinc-400 hover:text-white"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="brandFilterPill"
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 32,
+                        }}
+                        className="absolute inset-0 rounded-full bg-white"
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {tab.label}{" "}
+                      <span className="opacity-60">({tab.count})</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <Link
+              href="/brands"
+              className="font-mono text-xs text-zinc-300 hover:text-white flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/[0.1] hover:border-white/[0.25] transition-colors group"
+            >
+              <span>All Brands</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </Link>
+          </div>
         </div>
 
-        {/* Filter Tabs: All Brands / Schools / Colleges */}
-        <div className="flex flex-wrap items-center gap-2 mb-8 sm:mb-10">
-          {tabs.map((tab) => {
-            const isActive = activeTab === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id)}
-                className={`px-4 py-2 rounded-xl font-mono text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer border ${
-                  isActive
-                    ? "bg-white text-black border-white shadow-[0_0_20px_rgba(255,255,255,0.2)]"
-                    : "bg-white/[0.03] text-[#a1a1aa] border-white/[0.08] hover:text-white hover:border-white/[0.2]"
-                }`}
-              >
-                {tab.id === "schools" && <SchoolIcon className="w-3.5 h-3.5" />}
-                {tab.id === "colleges" && <GraduationCap className="w-3.5 h-3.5" />}
-                {tab.id === "all" && <Sparkles className="w-3.5 h-3.5" />}
-                <span>{tab.label}</span>
-                <span
-                  className={`px-1.5 py-0.5 rounded-md text-[10px] ${
-                    isActive ? "bg-black/10 text-black" : "bg-white/[0.06] text-[#94a3b8]"
-                  }`}
-                >
-                  {tab.count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+        {/* Minimal Split Spotlight + Selector */}
+        {current && (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+            {/* Left: Clean Interactive Brand List */}
+            <div className="lg:col-span-5 flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 no-scrollbar">
+              {institutions.map((item, idx) => {
+                const isSelected = idx === safeIndex;
+                const shortLocation = (item.location || "Hyderabad").split(
+                  ","
+                )[0];
 
-        {/* Institutions Grid */}
-        {institutions.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {institutions.map((item) => (
-              <div
-                key={`${item.category}-${item.slug}`}
-                className="rounded-2xl bg-[#141416] border border-white/[0.08] hover:border-white/[0.22] hover:bg-[#1a1a1e] hover:shadow-[0_20px_40px_rgba(0,0,0,0.8)] transition-all duration-300 overflow-hidden flex flex-col justify-between group"
-              >
-                <div>
-                  {/* Campus Image or Logo Container */}
-                  <div className={`relative h-44 sm:h-48 w-full overflow-hidden ${item.isLogo ? "bg-white p-5" : "bg-zinc-900"}`}>
-                    <Image
-                      src={item.image || "/cmr-school-kompally.jpg"}
-                      alt={item.name}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className={
-                        item.isLogo
-                          ? "object-contain p-5 transition-transform duration-700 ease-out group-hover:scale-105"
-                          : "object-cover transition-transform duration-700 ease-out group-hover:scale-108"
-                      }
-                    />
-                    {/* Bottom fade into card background */}
-                    {!item.isLogo && (
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#141416] via-transparent to-black/20 pointer-events-none" />
+                return (
+                  <button
+                    key={`${item.category}-${item.slug}`}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    className={`relative shrink-0 lg:shrink text-left px-4 py-3.5 rounded-2xl transition-colors flex items-center gap-3.5 cursor-pointer border ${
+                      isSelected
+                        ? "border-white/[0.16] text-white"
+                        : "border-transparent text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.02]"
+                    }`}
+                  >
+                    {isSelected && (
+                      <motion.div
+                        layoutId="activeBrandRow"
+                        transition={{
+                          type: "spring",
+                          stiffness: 340,
+                          damping: 30,
+                        }}
+                        className="absolute inset-0 rounded-2xl bg-white/[0.06] pointer-events-none"
+                      />
                     )}
 
-                    {/* Floating Location & Category Badges */}
-                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                      <span className="font-mono text-[10px] px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-white font-medium flex items-center gap-1.5 shadow-lg">
-                        <MapPin className="w-2.5 h-2.5 text-[#3b82f6]" />
-                        <span>{(item.location || "Hyderabad").split(",")[0]}</span>
-                      </span>
-                      <span className="font-mono text-[10px] px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-zinc-200 font-medium uppercase tracking-wider">
-                        {item.category}
-                      </span>
+                    {/* Clean Logo Avatar */}
+                    <div className="relative z-10 w-10 h-10 rounded-xl bg-white p-1.5 shrink-0 flex items-center justify-center shadow-sm">
+                      <Image
+                        src={
+                          item.logo || item.image || "/cmr-school-kompally.jpg"
+                        }
+                        alt=""
+                        width={32}
+                        height={32}
+                        className="object-contain w-full h-full"
+                      />
+                    </div>
+
+                    {/* Minimal Name + Location */}
+                    <div className="relative z-10 min-w-0 flex-1">
+                      <div className="font-heading text-sm sm:text-base font-semibold truncate">
+                        {item.name}
+                      </div>
+                      <div className="font-mono text-[11px] text-zinc-500 flex items-center gap-1.5 mt-0.5">
+                        <span>{shortLocation}</span>
+                        <span>&bull;</span>
+                        <span>{item.category}</span>
+                      </div>
+                    </div>
+
+                    <ArrowRight
+                      className={`relative z-10 w-4 h-4 shrink-0 hidden lg:block transition-all ${
+                        isSelected
+                          ? "opacity-100 translate-x-0 text-white"
+                          : "opacity-0 -translate-x-2"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right: Spacious Animated Spotlight Card */}
+            <div className="lg:col-span-7 relative rounded-3xl bg-[#111114] border border-white/[0.08] overflow-hidden flex flex-col justify-between min-h-[380px] sm:min-h-[430px]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`${current.category}-${current.slug}`}
+                  initial={{ opacity: 0, y: 14, scale: 0.985, filter: "blur(6px)" }}
+                  animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -14, scale: 0.985, filter: "blur(6px)" }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex flex-col flex-1 justify-between"
+                >
+                  {/* Visual Banner */}
+                  <div
+                    className={`relative h-56 sm:h-64 w-full overflow-hidden ${
+                      current.isLogo
+                        ? "bg-gradient-to-br from-[#181b22] to-[#0f0f13] flex items-center justify-center p-8"
+                        : "bg-zinc-900"
+                    }`}
+                  >
+                    {current.isLogo ? (
+                      <div className="relative w-52 h-28 rounded-2xl bg-white p-4 shadow-2xl">
+                        <Image
+                          src={current.image || "/cmr-school-kompally.jpg"}
+                          alt={current.name}
+                          fill
+                          sizes="240px"
+                          className="object-contain p-3"
+                        />
+                      </div>
+                    ) : (
+                      <Image
+                        src={current.image || "/cmr-school-kompally.jpg"}
+                        alt={current.name}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 720px"
+                        className="object-cover"
+                      />
+                    )}
+
+                    {/* Top Right Prev/Next Controls */}
+                    <div className="absolute top-4 right-4 flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={goPrev}
+                        aria-label="Previous brand"
+                        className="w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white hover:bg-black/80 flex items-center justify-center transition-colors cursor-pointer"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={goNext}
+                        aria-label="Next brand"
+                        className="w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-white hover:bg-black/80 flex items-center justify-center transition-colors cursor-pointer"
+                      >
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
                     </div>
                   </div>
 
-                  {/* Details */}
-                  <div className="p-5">
-                    <h3 className="font-heading text-lg font-bold text-white mb-1 leading-snug group-hover:text-blue-200 transition-colors">
-                      {item.name}
-                    </h3>
-                    {item.curriculum && (
-                      <div className="font-mono text-[11px] text-[#94a3b8] mb-3">
-                        {item.curriculum}
-                      </div>
-                    )}
-
-                    {item.scope.length > 0 && (
-                      <div className="mt-3 pt-3 border-t border-white/[0.06]">
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-[#71717a] block mb-2.5">
-                          Scope of Management:
+                  {/* Minimal Content */}
+                  <div className="p-6 sm:p-8 flex flex-col justify-between gap-6 flex-1">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-zinc-400 mb-2">
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin className="w-3.5 h-3.5 text-blue-400" />
+                          {current.location || "Hyderabad, Telangana"}
                         </span>
-                        <ul className="space-y-1.5 text-xs text-[#a1a1aa]">
-                          {item.scope.slice(0, 3).map((scopeItem, idx) => (
-                            <li key={idx} className="flex items-center gap-2">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-white shrink-0" />
-                              <span>{scopeItem}</span>
-                            </li>
-                          ))}
-                        </ul>
+                        {current.curriculum && (
+                          <>
+                            <span>&bull;</span>
+                            <span className="text-zinc-300">
+                              {current.curriculum}
+                            </span>
+                          </>
+                        )}
                       </div>
-                    )}
-                  </div>
-                </div>
 
-                {/* Action Buttons */}
-                <div className="p-4 px-5 border-t border-white/[0.06] bg-[#0d0d0f] flex items-center justify-between">
-                  {item.website ? (
-                    <a
-                      href={item.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-mono text-xs text-[#71717a] hover:text-white flex items-center gap-1 transition-colors"
-                    >
-                      <span>Visit {item.category}</span>
-                      <ExternalLink className="w-3 h-3 text-[#71717a]" />
-                    </a>
-                  ) : (
-                    <span className="font-mono text-xs text-[#71717a]">Partner Brand</span>
-                  )}
-                  <Link
-                    href="/work"
-                    className="font-mono text-xs font-semibold text-white hover:text-[#94a3b8] flex items-center gap-1 transition-colors"
-                  >
-                    <span>Details</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-2xl bg-[#141416] border border-dashed border-white/[0.15] p-8 sm:p-12 text-center">
-            <GraduationCap className="w-8 h-8 text-[#3b82f6] mx-auto mb-3" />
-            <h3 className="font-heading text-lg font-bold text-white mb-1">
-              Partner Colleges List Coming Soon
-            </h3>
-            <p className="text-xs sm:text-sm text-[#a1a1aa] max-w-md mx-auto">
-              Our college partner brands will appear here as soon as the list is added.
-            </p>
+                      <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                        {current.name}
+                      </h3>
+
+                      {/* Concise 3-pill summary */}
+                      {current.scope.length > 0 && (
+                        <div className="flex flex-wrap gap-2 mt-4">
+                          {current.scope.slice(0, 3).map((item, i) => (
+                            <span
+                              key={i}
+                              className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs text-zinc-300"
+                            >
+                              {item}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Clean Actions */}
+                    <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/[0.06]">
+                      <div className="flex items-center gap-3">
+                        {current.website && (
+                          <a
+                            href={current.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-4 py-2 rounded-full bg-white text-black font-mono text-xs font-semibold hover:bg-zinc-200 transition-colors inline-flex items-center gap-1.5"
+                          >
+                            <span>Visit Website</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                        <Link
+                          href="/work"
+                          className="px-4 py-2 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-white font-mono text-xs font-medium transition-colors inline-flex items-center gap-1.5"
+                        >
+                          <span>Our Work</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </div>
+
+                      <span className="font-mono text-[11px] text-zinc-500">
+                        {String(safeIndex + 1).padStart(2, "0")} /{" "}
+                        {String(institutions.length).padStart(2, "0")}
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Subtle Auto-Advance Progress Line */}
+              {institutions.length > 1 && (
+                <motion.div
+                  key={`progress-${activeTab}-${safeIndex}`}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 3, ease: "linear" }}
+                  style={{ originX: 0 }}
+                  className="h-[2px] w-full bg-gradient-to-r from-blue-500/70 to-white/60"
+                />
+              )}
+            </div>
           </div>
         )}
-
       </div>
     </section>
   );

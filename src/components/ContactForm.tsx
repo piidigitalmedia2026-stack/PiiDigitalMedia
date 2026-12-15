@@ -1,21 +1,36 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, AlertCircle, Loader2, PhoneCall, Building, User, Mail, Sparkles, MessageCircle, ArrowRight } from "lucide-react";
+import {
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  PhoneCall,
+  Building,
+  User,
+  Mail,
+  MessageCircle,
+  ArrowRight,
+} from "lucide-react";
 
 interface ContactFormProps {
   defaultService?: string;
   defaultSegment?: string;
 }
 
-export function ContactForm({ defaultService, defaultSegment }: ContactFormProps) {
+export function ContactForm({
+  defaultService,
+  defaultSegment,
+}: ContactFormProps) {
   const [formData, setFormData] = useState({
     institutionName: "",
     contactPerson: "",
     email: "",
     phone: "",
     institutionType: defaultSegment || "K-12 School",
-    servicesRequired: defaultService ? [defaultService] : ["Admissions Growth"],
+    servicesRequired: defaultService
+      ? [defaultService]
+      : ["Admissions Growth"],
     notes: "",
   });
 
@@ -71,7 +86,9 @@ export function ContactForm({ defaultService, defaultSegment }: ContactFormProps
       const json = await res.json();
 
       if (!res.ok || !json.success) {
-        throw new Error(json.error || "Failed to submit enquiry. Please try again.");
+        throw new Error(
+          json.error || "Failed to submit enquiry. Please try again."
+        );
       }
 
       setStatus("success");
@@ -90,39 +107,40 @@ export function ContactForm({ defaultService, defaultSegment }: ContactFormProps
 
   if (status === "success") {
     return (
-      <div className="bg-[#18181b] rounded-[12px] p-6 sm:p-8 border border-[#ffffff47] shadow-2xl text-center flex flex-col items-center">
-        <div className="w-12 h-12 rounded-[10px] bg-[#27272a] text-white border border-[#ffffff1f] flex items-center justify-center mb-3">
-          <CheckCircle2 className="w-7 h-7 text-white" />
+      <div className="bg-[#0b0b0e] rounded-3xl p-8 sm:p-10 border border-white/[0.15] shadow-2xl text-center flex flex-col items-center">
+        <div className="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-400 border border-blue-400/20 flex items-center justify-center mb-4">
+          <CheckCircle2 className="w-7 h-7" />
         </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#09090b] text-[#94a3b8] border border-[#ffffff1f] font-mono text-xs mb-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6]" />
-          <span>ENQUIRY RECEIVED</span>
-        </div>
-        <h3 className="font-heading text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+        <h3 className="font-heading text-2xl font-bold text-white tracking-tight">
           Thank You, {formData.contactPerson}
         </h3>
-        <p className="text-[#a1a1aa] text-xs sm:text-sm mt-1.5 max-w-md leading-relaxed">
-          We have received your enquiry for <strong className="text-white">{formData.institutionName}</strong>. Our team will get back to you shortly.
+        <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-md leading-relaxed">
+          We received your enquiry for{" "}
+          <strong className="text-white">{formData.institutionName}</strong> and
+          will reach out shortly.
         </p>
 
-        <div className="my-4 px-4 py-2.5 rounded-[8px] bg-[#09090b] border border-[#ffffff1f] flex items-center justify-between w-full max-w-xs text-xs">
-          <span className="text-[#71717a] font-mono">Reference ID:</span>
+        <div className="my-5 px-4 py-2.5 rounded-xl bg-[#141418] border border-white/[0.08] flex items-center justify-between w-full max-w-xs text-xs">
+          <span className="text-zinc-400 font-mono">Reference ID</span>
           <span className="font-mono font-bold text-white">{referenceId}</span>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-2.5 w-full sm:w-auto mt-2">
+        <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto mt-2">
           <a
-            href={`https://wa.me/917989995014?text=Hi%20Pii%20Digital%20Media%2C%20I%20just%20booked%20a%20strategy%20consultation%20for%20${encodeURIComponent(formData.institutionName)}%20(Ref%3A%20${referenceId}).`}
+            href={`https://wa.me/917989995014?text=Hi%20Pii%20Digital%20Media%2C%20I%20just%20booked%20a%20strategy%20consultation%20for%20${encodeURIComponent(
+              formData.institutionName
+            )}%20(Ref%3A%20${referenceId}).`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[12px] bg-white text-black font-semibold text-xs hover:bg-zinc-200 transition-colors shadow-sm"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition-colors"
           >
-            <MessageCircle className="w-4 h-4 text-black" />
+            <MessageCircle className="w-4 h-4" />
             <span>Chat on WhatsApp</span>
           </a>
           <button
+            type="button"
             onClick={() => setStatus("idle")}
-            className="px-5 py-2.5 rounded-[12px] bg-transparent hover:bg-white/5 text-[#a1a1aa] hover:text-white border border-[#ffffff1f] font-mono text-xs transition-colors cursor-pointer"
+            className="px-6 py-3 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 hover:text-white border border-white/[0.1] font-mono text-xs transition-colors cursor-pointer"
           >
             Submit Another
           </button>
@@ -134,33 +152,30 @@ export function ContactForm({ defaultService, defaultSegment }: ContactFormProps
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-[#09090b] rounded-[12px] p-4 sm:p-8 border border-[#ffffff1f] shadow-2xl"
+      className="bg-[#0b0b0e] rounded-3xl p-6 sm:p-9 border border-white/[0.09] shadow-2xl"
     >
       {/* Header */}
-      <div className="mb-5 sm:mb-6 pb-4 border-b border-[#ffffff1f]">
-        <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#94a3b8] mb-1">
-          Direct Admissions Desk
-        </div>
-        <h3 className="font-heading text-lg sm:text-xl font-bold text-white tracking-tight">
-          Request School Strategy Consultation
+      <div className="mb-6 pb-5 border-b border-white/[0.08]">
+        <h3 className="font-heading text-xl sm:text-2xl font-bold text-white tracking-tight">
+          Book a Free Strategy Call
         </h3>
-        <p className="text-[#a1a1aa] text-xs sm:text-sm mt-1">
-          Tell us about your institution and what you need help with.
+        <p className="text-zinc-400 text-sm mt-1">
+          Share your school details and we&apos;ll get back within 24 hours.
         </p>
       </div>
 
       {status === "error" && (
-        <div className="mb-4 p-3 rounded-[8px] bg-red-950/40 border border-red-800 text-red-300 text-xs flex items-start gap-2">
+        <div className="mb-5 p-3.5 rounded-xl bg-red-950/40 border border-red-800/70 text-red-300 text-sm flex items-start gap-2.5">
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
           <div>{errorMessage}</div>
         </div>
       )}
 
-      <div className="space-y-4">
+      <div className="space-y-5">
         {/* Row 1: School Name & Contact Person */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-mono text-[#a1a1aa] mb-1.5 uppercase tracking-wider">
+            <label className="block text-xs font-medium text-zinc-300 mb-2">
               School / College Name *
             </label>
             <div className="relative">
@@ -168,75 +183,83 @@ export function ContactForm({ defaultService, defaultSegment }: ContactFormProps
                 type="text"
                 required
                 value={formData.institutionName}
-                onChange={(e) => setFormData({ ...formData, institutionName: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, institutionName: e.target.value })
+                }
                 placeholder="e.g. CMR School, Kompally"
-                className="w-full h-11 px-3.5 pl-9 rounded-[8px] bg-[#18181b] border border-[#ffffff1f] focus:border-[#ffffff47] text-white text-base sm:text-xs placeholder:text-[#71717a] outline-none transition-colors"
+                className="w-full h-12 px-4 pl-10 rounded-xl bg-[#141418] border border-white/[0.09] focus:border-blue-400/60 text-white text-sm placeholder:text-zinc-500 outline-none transition-colors"
               />
-              <Building className="w-4 h-4 text-[#71717a] absolute left-3 top-3.5 pointer-events-none" />
+              <Building className="w-4 h-4 text-zinc-500 absolute left-3.5 top-4 pointer-events-none" />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-[#a1a1aa] mb-1.5 uppercase tracking-wider">
-              Your Name & Role *
+            <label className="block text-xs font-medium text-zinc-300 mb-2">
+              Your Name &amp; Role *
             </label>
             <div className="relative">
               <input
                 type="text"
                 required
                 value={formData.contactPerson}
-                onChange={(e) => setFormData({ ...formData, contactPerson: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, contactPerson: e.target.value })
+                }
                 placeholder="e.g. Principal / Management"
-                className="w-full h-11 px-3.5 pl-9 rounded-[8px] bg-[#18181b] border border-[#ffffff1f] focus:border-[#ffffff47] text-white text-base sm:text-xs placeholder:text-[#71717a] outline-none transition-colors"
+                className="w-full h-12 px-4 pl-10 rounded-xl bg-[#141418] border border-white/[0.09] focus:border-blue-400/60 text-white text-sm placeholder:text-zinc-500 outline-none transition-colors"
               />
-              <User className="w-4 h-4 text-[#71717a] absolute left-3 top-3.5 pointer-events-none" />
+              <User className="w-4 h-4 text-zinc-500 absolute left-3.5 top-4 pointer-events-none" />
             </div>
           </div>
         </div>
 
         {/* Row 2: Phone & Email */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-mono text-[#a1a1aa] mb-1.5 uppercase tracking-wider">
-              Phone / WhatsApp Number *
+            <label className="block text-xs font-medium text-zinc-300 mb-2">
+              Phone / WhatsApp *
             </label>
             <div className="relative">
               <input
                 type="tel"
                 required
                 value={formData.phone}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, phone: e.target.value })
+                }
                 placeholder="+91 98765 43210"
-                className="w-full h-11 px-3.5 pl-9 rounded-[8px] bg-[#18181b] border border-[#ffffff1f] focus:border-[#ffffff47] text-white text-base sm:text-xs placeholder:text-[#71717a] outline-none transition-colors font-mono"
+                className="w-full h-12 px-4 pl-10 rounded-xl bg-[#141418] border border-white/[0.09] focus:border-blue-400/60 text-white text-sm placeholder:text-zinc-500 outline-none transition-colors"
               />
-              <PhoneCall className="w-4 h-4 text-[#71717a] absolute left-3 top-3.5 pointer-events-none" />
+              <PhoneCall className="w-4 h-4 text-zinc-500 absolute left-3.5 top-4 pointer-events-none" />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-mono text-[#a1a1aa] mb-1.5 uppercase tracking-wider">
-              Official Email Address *
+            <label className="block text-xs font-medium text-zinc-300 mb-2">
+              Official Email *
             </label>
             <div className="relative">
               <input
                 type="email"
                 required
                 value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, email: e.target.value })
+                }
                 placeholder="admissions@yourschool.edu"
-                className="w-full h-11 px-3.5 pl-9 rounded-[8px] bg-[#18181b] border border-[#ffffff1f] focus:border-[#ffffff47] text-white text-base sm:text-xs placeholder:text-[#71717a] outline-none transition-colors"
+                className="w-full h-12 px-4 pl-10 rounded-xl bg-[#141418] border border-white/[0.09] focus:border-blue-400/60 text-white text-sm placeholder:text-zinc-500 outline-none transition-colors"
               />
-              <Mail className="w-4 h-4 text-[#71717a] absolute left-3 top-3.5 pointer-events-none" />
+              <Mail className="w-4 h-4 text-zinc-500 absolute left-3.5 top-4 pointer-events-none" />
             </div>
           </div>
         </div>
 
-        {/* Quick Scope Selection */}
+        {/* Quick Focus Selection */}
         <div>
-          <label className="block text-xs font-mono text-[#a1a1aa] mb-2 uppercase tracking-wider">
-            Primary Area of Focus:
+          <label className="block text-xs font-medium text-zinc-300 mb-2.5">
+            What do you need help with?
           </label>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div className="flex flex-wrap gap-2">
             {quickGoals.map((goal) => {
               const selected = formData.servicesRequired.includes(goal);
               return (
@@ -244,10 +267,10 @@ export function ContactForm({ defaultService, defaultSegment }: ContactFormProps
                   type="button"
                   key={goal}
                   onClick={() => handleGoalToggle(goal)}
-                  className={`p-2.5 min-h-[42px] flex items-center justify-center rounded-[8px] font-mono text-xs text-center border transition-all cursor-pointer ${
+                  className={`px-4 py-2 rounded-full text-xs font-medium border transition-all cursor-pointer ${
                     selected
                       ? "bg-white text-black font-semibold border-white"
-                      : "bg-[#18181b] border-[#ffffff1f] text-[#a1a1aa] hover:border-[#ffffff47] hover:text-white"
+                      : "bg-[#141418] border-white/[0.09] text-zinc-300 hover:border-white/[0.25] hover:text-white"
                   }`}
                 >
                   {goal}
@@ -259,29 +282,31 @@ export function ContactForm({ defaultService, defaultSegment }: ContactFormProps
 
         {/* Notes */}
         <div>
-          <label className="block text-xs font-mono text-[#a1a1aa] mb-1.5 uppercase tracking-wider">
-            Notes / Current Admission Challenge (Optional)
+          <label className="block text-xs font-medium text-zinc-300 mb-2">
+            Notes (Optional)
           </label>
           <textarea
             rows={3}
             value={formData.notes}
-            onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-            placeholder="Tell us about your upcoming admission targets, target grades, or digital requirements..."
-            className="w-full p-3 rounded-[8px] bg-[#18181b] border border-[#ffffff1f] focus:border-[#ffffff47] text-white text-base sm:text-xs placeholder:text-[#71717a] outline-none transition-colors resize-none"
+            onChange={(e) =>
+              setFormData({ ...formData, notes: e.target.value })
+            }
+            placeholder="Share your upcoming admission goals or requirements..."
+            className="w-full p-4 rounded-xl bg-[#141418] border border-white/[0.09] focus:border-blue-400/60 text-white text-sm placeholder:text-zinc-500 outline-none transition-colors resize-none"
           />
         </div>
 
         {/* Submit */}
-        <div className="pt-2">
+        <div className="pt-1">
           <button
             type="submit"
             disabled={loading}
-            className="w-full h-11 sm:h-12 rounded-[8px] bg-white hover:bg-zinc-200 text-black font-semibold text-xs sm:text-sm tracking-tight transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 active:scale-[0.99]"
+            className="w-full h-12 rounded-full bg-white hover:bg-zinc-200 text-black font-semibold text-sm tracking-tight transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 active:scale-[0.99]"
           >
             {loading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin text-black" />
-                <span>Booking Strategy Consultation...</span>
+                <span>Booking Consultation...</span>
               </>
             ) : (
               <>
@@ -291,7 +316,6 @@ export function ContactForm({ defaultService, defaultSegment }: ContactFormProps
             )}
           </button>
         </div>
-
       </div>
     </form>
   );

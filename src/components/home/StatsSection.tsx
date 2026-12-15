@@ -1,115 +1,179 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import {
+  motion,
+  useInView,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 
 const STATS = [
   {
-    value: 4,
+    value: 7,
     suffix: "+",
-    label: "Partner Institutions",
-    desc: "Premier school networks managed across Hyderabad and Telangana.",
-    mono: "01 // CAMPUSES"
+    label: "Partner Campuses",
+    desc: "Schools & colleges managed across Hyderabad.",
+    image: "/cmr-school-kompally.jpg",
+    alt: "CMR School Kompally campus",
   },
   {
     value: 100,
     suffix: "%",
-    label: "Pre-Verified Content",
-    desc: "Every date, student photo, and circular confirmed with leadership.",
-    mono: "02 // GOVERNANCE"
+    label: "Verified Content",
+    desc: "Every date, photo, and circular approved first.",
+    image: "/malla-reddy-school-medchal.jpg",
+    alt: "Malla Reddy School Medchal campus",
   },
   {
     value: 8,
-    suffix: "-Month",
-    label: "Structured Campaign Cycle",
-    desc: "Predictable admissions marketing from October awareness through enrollment.",
-    mono: "03 // ENGINE"
+    suffix: "-Mo",
+    label: "Admission Engine",
+    desc: "Structured campaigns from awareness to enrolment.",
+    image: "/wellspire-international-school.jpg",
+    alt: "Wellspire International School campus",
   },
   {
     value: 24,
-    suffix: "-48h",
+    suffix: "h",
     label: "Creative Turnaround",
-    desc: "Rapid delivery for campus achievements, sports events, and circulars.",
-    mono: "04 // AGILITY"
-  }
+    desc: "Fast delivery for campus events and achievements.",
+    image: "/cmrec-building.jpg",
+    alt: "CMR Engineering College campus",
+  },
 ];
 
-export function StatsSection() {
-  const [hasAnimated, setHasAnimated] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
+function AnimatedNumber({
+  target,
+  suffix,
+  inView,
+}: {
+  target: number;
+  suffix: string;
+  inView: boolean;
+}) {
+  const [count, setCount] = useState(0);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setHasAnimated(true);
-        }
-      },
-      { threshold: 0.2 }
-    );
+    if (!inView) return;
+    let start = 0;
+    const duration = 900;
+    const startTime = performance.now();
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      start = Math.round(eased * target);
+      setCount(start);
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      }
+    };
 
-    return () => observer.disconnect();
-  }, []);
+    const raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, target]);
 
   return (
-    <section ref={sectionRef} className="w-full bg-[#000000] py-14 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-white/[0.08]">
-      <div className="max-w-[1440px] mx-auto">
-        
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] mb-3 sm:mb-4 shadow-[0_0_15px_rgba(59,130,246,0.1)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6]" />
-              <span className="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-wider text-[#94a3b8]">
-                Proven Benchmarks
-              </span>
-            </div>
-            <h2 className="font-heading text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-              Institutional Discipline in <span className="font-serif italic font-normal text-slate-300">Numbers.</span>
-            </h2>
-          </div>
-          <p className="text-xs sm:text-sm text-[#a1a1aa] max-w-sm leading-relaxed">
-            Standard operating metrics designed for school leadership transparency and accountability.
+    <div className="font-heading text-4xl sm:text-5xl font-black text-white tracking-tight flex items-baseline">
+      <span>{count}</span>
+      <span className="text-blue-400 text-2xl sm:text-3xl font-extrabold ml-0.5">
+        {suffix}
+      </span>
+    </div>
+  );
+}
+
+export function StatsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, { once: true, amount: 0.15 });
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+
+  // Subtle scroll-driven image scale & vertical drift (parallax on desktop)
+  const imageScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.08, 1.02, 1]);
+  const evenY = useTransform(scrollYProgress, [0, 1], [16, -16]);
+  const oddY = useTransform(scrollYProgress, [0, 1], [-12, 12]);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="section-padding w-full bg-[#000000] border-b border-white/[0.08] overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto">
+        {/* Clean Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14">
+          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight max-w-xl">
+            Institutional Discipline in{" "}
+            <span className="font-serif italic font-normal text-slate-300">
+              Numbers.
+            </span>
+          </h2>
+          <p className="text-base sm:text-lg font-medium text-zinc-400 max-w-md leading-relaxed">
+            Clear operating metrics built for school leadership transparency.
           </p>
         </div>
 
-        {/* 4 Stat Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        {/* 4 Premium Image + Stat Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {STATS.map((stat, idx) => (
-            <div
-              key={idx}
-              className="p-5 sm:p-7 rounded-2xl bg-[#09090b] border border-white/[0.08] hover:border-white/[0.22] hover:bg-[#141416] hover:shadow-[0_15px_30px_rgba(0,0,0,0.6)] transition-all duration-300 flex flex-col justify-between"
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.35, delay: idx * 0.06 }}
+              style={isDesktop ? { y: idx % 2 === 0 ? evenY : oddY } : undefined}
+              className="group rounded-3xl bg-[#0b0b0e] border border-white/[0.08] hover:border-white/[0.24] overflow-hidden flex flex-col justify-between transition-colors duration-300 hover:shadow-[0_24px_48px_rgba(0,0,0,0.65)]"
             >
-              <div>
-                <span className="font-mono text-[10px] sm:text-[11px] text-[#71717a] block mb-3 sm:mb-4 uppercase tracking-wider">
-                  {stat.mono}
-                </span>
+              {/* Scroll-Animated Clear Campus Image */}
+              <div className="relative h-44 w-full overflow-hidden bg-zinc-900">
+                <motion.div
+                  style={{ scale: imageScale }}
+                  className="relative w-full h-full"
+                >
+                  <Image
+                    src={stat.image}
+                    alt={stat.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </motion.div>
+              </div>
 
-                <div className="font-mono text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-2 flex items-baseline text-sheen">
-                  <span>{stat.value}</span>
-                  <span className="text-[#94a3b8] text-xl sm:text-3xl font-bold ml-0.5">{stat.suffix}</span>
-                </div>
-
-                <div className="text-base font-bold text-white mb-1.5">
+              {/* Clean Stat Content */}
+              <div className="p-6 flex flex-col gap-2.5">
+                <AnimatedNumber
+                  target={stat.value}
+                  suffix={stat.suffix}
+                  inView={inView}
+                />
+                <h3 className="font-heading text-lg font-bold text-white">
                   {stat.label}
-                </div>
-
-                <p className="text-xs text-[#a1a1aa] leading-relaxed">
+                </h3>
+                <p className="text-sm text-zinc-400 leading-relaxed">
                   {stat.desc}
                 </p>
               </div>
-
-              <div className="mt-6 pt-3 border-t border-white/[0.06] flex items-center justify-between">
-                <span className="font-mono text-[10px] text-[#71717a]">Measured Year-Round</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6] shadow-[0_0_8px_rgba(59,130,246,0.8)]" />
-              </div>
-            </div>
+            </motion.div>
           ))}
         </div>
-
       </div>
     </section>
   );
