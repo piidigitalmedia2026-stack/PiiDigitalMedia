@@ -323,13 +323,6 @@ export function ClientLogoStripSection() {
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
                         )}
-                        <Link
-                          href="/work"
-                          className="px-4 py-2 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] text-white font-mono text-xs font-medium transition-colors inline-flex items-center gap-1.5"
-                        >
-                          <span>Our Work</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
                       </div>
 
                       <span className="font-mono text-[11px] text-zinc-500">

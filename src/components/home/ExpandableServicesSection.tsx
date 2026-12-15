@@ -1,10 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowUpRight,
   Share2,
   Layers,
   Video,
@@ -97,7 +95,7 @@ export function ExpandableServicesSection() {
     >
       <div className="max-w-7xl mx-auto">
         {/* Clean Section Heading */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div className="mb-10 sm:mb-12">
           <div className="max-w-2xl">
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
               Services Built for{" "}
@@ -106,14 +104,6 @@ export function ExpandableServicesSection() {
               </span>
             </h2>
           </div>
-
-          <Link
-            href="/services"
-            className="w-fit font-mono text-xs sm:text-sm text-zinc-300 hover:text-white inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.04] border border-white/[0.1] hover:border-white/[0.25] transition-colors group shrink-0"
-          >
-            <span>All Services</span>
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </Link>
         </div>
 
         {/* Animated Category Filter Pills */}
@@ -163,10 +153,7 @@ export function ExpandableServicesSection() {
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.25 }}
                 >
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="group relative h-full rounded-2xl sm:rounded-3xl bg-[#0c0c0f] border border-white/[0.08] hover:border-white/[0.24] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_rgba(0,0,0,0.65)]"
-                  >
+                  <div className="group relative h-full rounded-2xl sm:rounded-3xl bg-[#0c0c0f] border border-white/[0.08] hover:border-white/[0.24] overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_rgba(0,0,0,0.65)]">
                     {/* Top Visual Stage */}
                     <div className="relative h-24 sm:h-40 w-full overflow-hidden border-b border-white/[0.06] bg-[#101014] flex items-center justify-between px-3.5 sm:px-6">
                       {/* Ambient Category Gradient */}
@@ -214,18 +201,14 @@ export function ExpandableServicesSection() {
                         </p>
                       </div>
 
-                      {/* Clean Footer CTA */}
+                      {/* Clean Footer */}
                       <div className="pt-2.5 sm:pt-4 border-t border-white/[0.06] flex items-center justify-between">
-                        <span className="font-mono text-[10px] sm:text-xs text-zinc-400 group-hover:text-white transition-colors">
+                        <span className="font-mono text-[10px] sm:text-xs text-zinc-400">
                           {service.deliverables.length} Deliverables
-                        </span>
-                        <span className="font-mono text-[11px] sm:text-xs font-semibold text-white inline-flex items-center gap-1 sm:gap-1.5">
-                          <span>Explore</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                         </span>
                       </div>
                     </div>
-                  </Link>
+                  </div>
                 </motion.div>
               );
             })}

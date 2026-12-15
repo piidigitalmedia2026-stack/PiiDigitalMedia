@@ -369,7 +369,7 @@ export function BrandsShowcaseClient() {
                     <span className="font-mono text-xs text-[#71717a]">Partner Brand</span>
                   )}
                   <Link
-                    href="/contact"
+                    href="/#contact"
                     className="font-mono text-xs font-semibold text-white hover:text-blue-300 flex items-center gap-1 transition-colors"
                   >
                     <span>Start Project</span>
@@ -393,7 +393,7 @@ export function BrandsShowcaseClient() {
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link
-              href="/contact"
+              href="/#contact"
               className="w-full sm:w-auto h-12 px-7 rounded-xl bg-white hover:bg-zinc-200 text-black font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all"
             >
               <span>Book Free Strategy Call</span>

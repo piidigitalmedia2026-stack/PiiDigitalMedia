@@ -3,50 +3,20 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  ChevronDown,
-  ArrowRight,
-  ArrowUpRight,
-  Menu,
-  X,
-  Globe,
-  Share2,
-  Target,
-  Megaphone,
-  Video,
-  Search,
-  Layers,
-  Users,
-  TrendingUp,
-  type LucideIcon,
-} from "lucide-react";
-
-const SERVICE_ICONS: Record<string, LucideIcon> = {
-  Share2,
-  Globe,
-  Target,
-  Megaphone,
-  Video,
-  Search,
-  Layers,
-  Users,
-  TrendingUp,
-};
+import { ArrowRight, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { SERVICES, WHATSAPP_URL, MAIN_SERVICES } from "@/data/content";
+import { WHATSAPP_URL } from "@/data/content";
 import { Logo } from "@/components/Logo";
 
 const NAV_LINKS = [
+  { href: "/#services", label: "Services" },
   { href: "/brands", label: "Our Brands" },
-  { href: "/work", label: "Schools & Colleges" },
-  { href: "/who-we-serve", label: "Who We Serve" },
   { href: "/blogs", label: "Blogs" },
   { href: "/about", label: "About" },
 ];
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [servicesDropdown, setServicesDropdown] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
 
@@ -69,10 +39,16 @@ export function Header() {
     setMobileMenuOpen(false);
     if (pathname === "/") {
       e.preventDefault();
-      const el = document.getElementById("contact");
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-      }
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const handleNavClick = (e: React.MouseEvent, href: string) => {
+    setMobileMenuOpen(false);
+    if (href.startsWith("/#") && pathname === "/") {
+      e.preventDefault();
+      const targetId = href.slice(2);
+      document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -104,99 +80,14 @@ export function Header() {
 
           {/* Center Desktop Navigation: Segmented Glass Dock */}
           <nav className="hidden lg:flex items-center gap-1 p-1 rounded-xl bg-white/[0.03] border border-white/[0.07]">
-            {/* Services Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => setServicesDropdown(true)}
-              onMouseLeave={() => setServicesDropdown(false)}
-            >
-              <button
-                className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-medium transition-colors cursor-pointer ${
-                  pathname.startsWith("/services")
-                    ? "text-white"
-                    : "text-[#a1a1aa] hover:text-white"
-                }`}
-                aria-expanded={servicesDropdown}
-              >
-                {pathname.startsWith("/services") && (
-                  <motion.span
-                    layoutId="active-nav-pill"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 rounded-lg bg-white/[0.1] border border-white/[0.15] shadow-sm -z-10"
-                  />
-                )}
-                <span>Services</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 text-[#71717a] transition-transform duration-200 ${
-                    servicesDropdown ? "rotate-180 text-white" : ""
-                  }`}
-                />
-              </button>
-
-              <AnimatePresence>
-                {servicesDropdown && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                    transition={{ duration: 0.16, ease: "easeOut" }}
-                    className="absolute top-full left-0 pt-3 z-50"
-                  >
-                    <div className="w-[540px] bg-[#0c0c10] rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.95)] border border-white/[0.12] p-4">
-                      <div className="pb-3 mb-3 border-b border-white/[0.08] flex items-center justify-between px-1">
-                        <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400">
-                          Core Capabilities
-                        </span>
-                        <Link
-                          href="/services"
-                          onClick={() => setServicesDropdown(false)}
-                          className="font-mono text-xs text-blue-400 hover:text-blue-300 inline-flex items-center gap-1 transition-colors"
-                        >
-                          <span>All {SERVICES.length} Services</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-2.5">
-                        {MAIN_SERVICES.map((srv) => {
-                          const Icon = SERVICE_ICONS[srv.icon] || Globe;
-                          return (
-                            <Link
-                              key={srv.slug}
-                              href={`/services/${srv.slug}`}
-                              onClick={() => setServicesDropdown(false)}
-                              className="p-3 rounded-xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.04] hover:border-white/[0.12] transition-all flex items-center justify-between gap-3 group"
-                            >
-                              <div className="flex items-center gap-3 min-w-0">
-                                <div className="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-400/20 text-blue-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                                  <Icon className="w-4 h-4" />
-                                </div>
-                                <div className="min-w-0">
-                                  <div className="font-heading text-sm font-semibold text-white group-hover:text-blue-200 transition-colors truncate">
-                                    {srv.shortTitle}
-                                  </div>
-                                  <div className="font-mono text-[11px] text-zinc-500 truncate">
-                                    {srv.category}
-                                  </div>
-                                </div>
-                              </div>
-                              <ArrowUpRight className="w-3.5 h-3.5 text-zinc-600 group-hover:text-white shrink-0 transition-colors" />
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
             {NAV_LINKS.map((item) => {
-              const isActive = pathname.startsWith(item.href);
+              const isActive =
+                item.href !== "/#services" && pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
                   className={`relative px-3 py-1.5 rounded-lg text-xs xl:text-[13px] font-medium transition-colors flex items-center gap-1.5 ${
                     isActive ? "text-white" : "text-[#a1a1aa] hover:text-white"
                   }`}
@@ -256,20 +147,13 @@ export function Header() {
               className="lg:hidden border-t border-white/[0.08] bg-[#09090b]/95 rounded-b-2xl px-4 py-5 overflow-hidden"
             >
               <div className="flex flex-col gap-1.5">
-                <Link
-                  href="/services"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3.5 py-3 rounded-xl text-sm font-medium text-[#a1a1aa] hover:text-white hover:bg-white/[0.05] transition-colors min-h-[44px] flex items-center"
-                >
-                  Services ({SERVICES.length} Capabilities)
-                </Link>
                 {NAV_LINKS.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={(e) => handleNavClick(e, item.href)}
                     className={`px-3.5 py-3 rounded-xl text-sm font-medium transition-colors min-h-[44px] flex items-center gap-2 ${
-                      pathname.startsWith(item.href)
+                      item.href !== "/#services" && pathname.startsWith(item.href)
                         ? "text-white bg-white/[0.08] border border-white/[0.12]"
                         : "text-[#a1a1aa] hover:text-white hover:bg-white/[0.05]"
                     }`}
