@@ -25,7 +25,7 @@ export default function BlogsPage() {
   ]);
 
   return (
-    <div className="flex flex-col gap-14 sm:gap-20 pt-28 sm:pt-36 pb-24 bg-[#000000] text-white overflow-hidden">
+    <div className="flex flex-col gap-14 sm:gap-20 pt-10 sm:pt-16 pb-24 bg-[#000000] text-white overflow-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

@@ -47,7 +47,7 @@ export default function AboutPage() {
   ]);
 
   return (
-    <div className="flex flex-col gap-16 sm:gap-24 pt-28 sm:pt-36 pb-24 bg-[#000000] text-white overflow-hidden">
+    <div className="flex flex-col gap-16 sm:gap-24 pt-10 sm:pt-16 pb-24 bg-[#000000] text-white overflow-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

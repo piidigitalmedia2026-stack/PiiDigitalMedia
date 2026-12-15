@@ -35,20 +35,36 @@ export function Header() {
     }
   };
 
-  const handleBookCallClick = (e: React.MouseEvent) => {
+  const scrollToSection = (id: string) => {
+    const wasMobileOpen = mobileMenuOpen;
     setMobileMenuOpen(false);
+    const runScroll = () => {
+      document
+        .getElementById(id)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    if (wasMobileOpen) {
+      setTimeout(runScroll, 240);
+    } else {
+      runScroll();
+    }
+  };
+
+  const handleBookCallClick = (e: React.MouseEvent) => {
     if (pathname === "/") {
       e.preventDefault();
-      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+      scrollToSection("contact");
+    } else {
+      setMobileMenuOpen(false);
     }
   };
 
   const handleNavClick = (e: React.MouseEvent, href: string) => {
-    setMobileMenuOpen(false);
     if (href.startsWith("/#") && pathname === "/") {
       e.preventDefault();
-      const targetId = href.slice(2);
-      document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
+      scrollToSection(href.slice(2));
+    } else {
+      setMobileMenuOpen(false);
     }
   };
 
